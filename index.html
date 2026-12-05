@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#20142e">
+<title>Жора. Удержи пельмень — мини-игра Kuborub</title>
+<meta name="description" content="У тебя 12 секунд, две кнопки и последний пельмень. Кому достанется ужин, Жоре или полу? Играй прямо в браузере и зови друга.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:title" content="Жора. Удержи пельмень!">
+<meta property="og:description" content="12 секунд на ложке. Кому достанется последний пельмень, Жоре или полу? Играй в браузере.">
+<meta property="og:url" content="https://yukurguz.github.io/derzhi-pelmen/">
+<meta property="og:image" content="https://yukurguz.github.io/derzhi-pelmen/zhora.png">
+<meta property="og:image:alt" content="Пиксельный Жора ждёт ужина">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="zhora.png">
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--night:#20142e;--ink:#171022;--gold:#ffcf57;--milk:#fff4d8;--mint:#81efce}
+body{margin:0;background-color:var(--night);background-image:radial-gradient(#412b50 1.4px,transparent 1.5px);background-size:14px 14px;color:var(--milk);font-family:system-ui,sans-serif;min-height:100vh;min-height:100svh;display:grid;place-items:center;padding:max(10px,env(safe-area-inset-top)) 10px max(10px,env(safe-area-inset-bottom))}
+main{width:min(100%,430px);min-width:0;padding:clamp(12px,4vw,20px);border:3px solid #755588;background:#322142;box-shadow:inset 0 3px #543665,0 6px var(--ink);border-radius:16px}
+header,.meter,.buttons,footer a{display:flex;align-items:center}
+header{justify-content:space-between;margin-bottom:16px}
+.label,.meter,.stamp{font:700 12px Consolas,"Courier New",monospace;letter-spacing:.07em;color:var(--mint)}
+h1{margin:7px 0 0;font:1000 clamp(23px,7.25vw,33px)/.99 system-ui,sans-serif;letter-spacing:-.04em;text-shadow:0 3px var(--ink)}
+h1 span{color:var(--gold)}
+img,canvas{image-rendering:pixelated}
+img{width:22%;max-width:84px;border:3px solid #a678aa;border-radius:8px;box-shadow:0 4px var(--ink)}
+.screen{background:#21172e;border:3px solid var(--ink);border-radius:9px;overflow:hidden}
+.meter{padding:7px 12px;gap:10px;color:var(--milk);letter-spacing:0}
+#time{font-size:21px;width:4ch;white-space:pre;text-align:right}
+.track{flex:1;background:#473256;height:11px;position:relative}
+.track:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0,transparent calc(100% / 12 - 2px),#21172e calc(100% / 12 - 2px),#21172e calc(100% / 12))}
+#progress{height:100%;width:0;background:var(--mint)}
+canvas{width:100%;display:block}
+.message{text-align:center;display:flex;flex-direction:column;justify-content:center;min-height:75px;padding:5px 0;font-size:clamp(13px,3.8vw,16px);line-height:1.25}
+.message b{font-weight:850;font-size:1.24em;margin-bottom:4px}
+.message span{color:#e0cee7}
+.buttons{gap:10px}
+button{font:850 clamp(16px,4.6vw,20px) system-ui,sans-serif;color:var(--ink);background:var(--gold);flex:1;min-width:0;min-height:60px;border:2px solid var(--ink);border-radius:9px;box-shadow:inset 0 3px #ffffff65,0 5px var(--ink);cursor:pointer;touch-action:manipulation}
+button.down,button:active{transform:translateY(4px);box-shadow:0 1px var(--ink)}
+button:focus-visible,a:focus-visible{outline:3px solid white;outline-offset:2px}
+#share{background:var(--mint);font-size:clamp(14px,4vw,18px)}
+.steer{font-size:28px;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+footer{margin-top:20px;border-top:2px dashed #714e7a;padding-top:12px;text-align:center}
+footer a{justify-content:center;min-height:38px;color:var(--mint);text-decoration:underline;text-underline-offset:4px;font-size:clamp(14px,4.25vw,18px);font-weight:800}
+footer small{display:block;margin-top:2px;color:#e0cee7;font-size:12px}
+#notice:not(:empty){font-size:14px;margin:12px 0 -8px;text-align:center;overflow-wrap:anywhere}
+@media(max-height:660px){
+ main{width:min(100%,344px);padding:11px}header{margin-bottom:8px}h1{font-size:24px}img{max-width:62px}
+ .meter{padding:4px 10px}.message{min-height:61px;font-size:13px}button{min-height:51px}
+ footer{padding-top:4px;margin-top:13px}footer a{font-size:14px}
+}
+@media (max-height:480px) and (min-width:560px){
+ main{width:min(100%,674px);display:grid;grid-template-columns:1fr 1fr;column-gap:14px;align-items:center}
+ .screen{grid-column:1;grid-row:1/6}header,.message,.buttons,footer,#notice{grid-column:2}
+}
+</style>
+</head>
+<body>
+<main>
+<header><div><div class="label">KUBORUB / ОБЖОРА ЖОРА</div>
+<h1>УДЕРЖИ<br><span>ПЕЛЬМЕНЬ</span></h1></div>
+<img src="zhora.png" width="84" style="aspect-ratio:1" alt="Жора ждёт ужина"></header>
+<div class="screen">
+<div class="meter"><div class="track"><div id="progress"></div></div><span id="time">0,0</span> / 12 с</div>
+<canvas id="stage" width="192" height="99" aria-label="Ложка с пельменем и красными краями"></canvas>
+</div>
+<div class="message" aria-live="polite"><b id="title">Удержи его на ложке 12 секунд</b><span id="hint">Катится вправо? Коротко нажми влево.</span></div>
+<div class="buttons">
+<button id="start">Подать ужин</button>
+<button id="share" hidden>Поделиться</button>
+<button id="left" class="steer" aria-label="Наклон влево" hidden>◀</button>
+<button id="right" class="steer" aria-label="Наклон вправо" hidden>▶</button>
+</div>
+<div id="notice" role="status"></div>
+<noscript>Для мини-игры включите JavaScript.</noscript>
+<footer><a href="https://www.rustore.ru/catalog/app/com.obzhorazhora.game">Обжора Жора в RuStore ↗</a>
+<small>Полный тамагочи на Android · 12+ · есть покупки</small></footer>
+</main>
+<script src="game.js"></script>
+</body>
+</html>
