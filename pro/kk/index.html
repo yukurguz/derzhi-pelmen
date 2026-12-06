@@ -66,7 +66,7 @@ h1 em{color:var(--mint);font-size:.58em;vertical-align:middle}
 #share{min-width:53%}
 #target:not([hidden]){color:var(--milk);font-size:13px;padding:5px;text-align:center;background:#503360}
 @media(max-height:660px){h1{font-size:21px}.score{padding:2px}.message{min-height:63px}}
-footer nav{margin-top:8px;display:flex;justify-content:space-evenly;align-items:center;gap:4px}footer nav a,footer nav b{font-size:13px;min-height:26px;display:grid;place-items:center}main:has(#start[hidden]) nav{visibility:hidden}</style>
+#pitch:not([hidden]){display:block;font-size:15px;margin-bottom:6px}#pitch:not([hidden]) + a{color:#191328;background:#81efce;border-radius:9px;padding:4px;min-height:44px;text-decoration:none}footer nav{margin-top:8px;display:flex;justify-content:space-evenly;align-items:center;gap:4px}footer nav a,footer nav b{font-size:13px;min-height:26px;display:grid;place-items:center}main:has(#start[hidden]) nav{visibility:hidden}</style>
 </head>
 <body>
 <main>
@@ -86,7 +86,7 @@ footer nav{margin-top:8px;display:flex;justify-content:space-evenly;align-items:
 </div>
 <div id="notice" role="status"></div>
 <noscript>Ойнау үшін JavaScript қосыңыз.</noscript>
-<footer><a target="_blank" rel="noopener" href="https://www.rustore.ru/catalog/app/com.obzhorazhora.game">RuStore-дағы «Обжора Жора» ↗</a>
+<footer><strong id="pitch" hidden>Ал енді телефонды еңкейт 🥄</strong><a id="android" target="_blank" rel="noopener" href="https://www.rustore.ru/catalog/app/com.obzhorazhora.game?utm_source=pro_kk&amp;utm_campaign=spoon5&amp;utm_medium=match">RuStore-дағы «Обжора Жора» ↗</a>
 <small>Android ойыны · 12+ · ойын ішінде сатып алу бар</small><nav><a href="../" lang="ru">Русский</a><a href="../be/" lang="be">Беларуская</a><b>Қазақша</b></nav></footer>
 </main>
 <script>
@@ -154,7 +154,19 @@ function pause(){
 window.addEventListener("blur",pause);
 document.addEventListener("visibilitychange",()=>{if(document.hidden)pause()});
 let z=0,l=0;
+const sources=new Set("vazachka wylsacom alexgyver slash fladar alik nonikz deylin segakz kursiv bluescreen steppe zakon prosports newgrodno virtualbrest blizkoby minsk youtube telegram tiktok".split(" "));
+const label=new URLSearchParams(location.search).get("s");
+const ref=sources.has(label)?label:"";
+function storeTarget(){
+  const lang=document.documentElement.lang, fromInvite=/^#[0-3]$/.test(location.hash);
+  const tag=ref || (fromInvite?"friend_":"pro_")+lang;
+  const end=z+l===3;
+  byId("pitch").hidden=!end;
+  byId("android").href="https://www.rustore.ru/catalog/app/com.obzhorazhora.game?utm_source="+tag+"&utm_campaign=spoon5&utm_medium=match&utm_content="+(end?"final_":"play_")+lang;
+}
 function invite(){
+  storeTarget();
+  if(ref)for(const l of document.querySelectorAll("footer nav a"))l.search="?s="+ref;
   const grade=/^#([0-3])$/.exec(location.hash),tag=byId("target");
   tag.hidden=!grade;
   for(const a of document.querySelectorAll("footer nav a"))a.hash=grade?location.hash:"";
@@ -162,7 +174,7 @@ function invite(){
 }
 invite();window.addEventListener('hashchange',invite);
 const verdict=["Еден қаймақ сұрап тұр.","Еден тағы сұрап тұр.","Жора жеңді. Еден шағым түсірді.","Таза жеңіс. Еденді жумасаң да болады."];
-function scoreboard(){byId("tally").textContent=z+" : "+l}
+function scoreboard(){storeTarget();byId("tally").textContent=z+" : "+l}
 function serve(result){
   if(result==="won")z++;else l++;
   scoreboard();
@@ -203,7 +215,7 @@ function frame(now){
 share.onclick=async()=>{
   if(z+l!==3)return;
   const run=p, url="https://yukurguz.github.io/derzhi-pelmen/pro/kk/#"+z;
-  const text="Менің Қасық 5 Pro ойыным. Жора "+z+", линолеум "+l+". "+verdict[z]+"\nRuStore-дағы «Обжора Жора» (Android, 12+, ойын ішінде сатып алу бар)\nhttps://www.rustore.ru/catalog/app/com.obzhorazhora.game\n\nСенің кезегің. Браузерде үш раунд ойна 👇\n";
+  const text="Менің Қасық 5 Pro ойыным. Жора "+z+", линолеум "+l+". "+verdict[z]+"\nRuStore-дағы «Обжора Жора» (Android, 12+, ойын ішінде сатып алу бар)\nhttps://www.rustore.ru/catalog/app/com.obzhorazhora.game?utm_source=friend_kk&utm_campaign=spoon5&utm_medium=share\n\nСенің кезегің. Браузерде үш раунд ойна 👇\n";
   if(navigator.share){
     try{await navigator.share({title:"Жора мен линолеум",text,url});return}
     catch(e){if(e.name==="AbortError")return}
