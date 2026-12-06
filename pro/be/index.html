@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="be">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#20142e">
+<title>Лыжка 5 Pro · Жора супраць лінолеуму</title>
+<meta name="description" content="Тры пельмені. Дзве кнопкі. Адзін галодны лінолеум. Бясплатная гульня ў браўзеры.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="be_BY">
+<meta property="og:title" content="Лыжка 5 Pro · Жора супраць лінолеуму">
+<meta property="og:description" content="Утрымай кожны з трох пельменяў на лыжцы 12 секунд і падзяліся лікам.">
+<meta property="og:url" content="https://yukurguz.github.io/derzhi-pelmen/pro/be/">
+<meta property="og:image" content="https://yukurguz.github.io/derzhi-pelmen/pro/share.jpg">
+<meta property="og:image:alt" content="Жора ў навушніках супраць лінолеуму ў кароне. Лыжка 5 Pro.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../zhora.png">
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--night:#20142e;--ink:#171022;--gold:#ffcf57;--milk:#fff4d8;--mint:#81efce}
+body{margin:0;background-color:var(--night);background-image:radial-gradient(#412b50 1.4px,transparent 1.5px);background-size:14px 14px;color:var(--milk);font-family:system-ui,sans-serif;min-height:100vh;min-height:100svh;display:grid;place-items:center;padding:max(10px,env(safe-area-inset-top)) 10px max(10px,env(safe-area-inset-bottom))}
+main{width:min(100%,430px);min-width:0;padding:clamp(12px,4vw,20px);border:3px solid #755588;background:#322142;box-shadow:inset 0 3px #543665,0 6px var(--ink);border-radius:16px}
+header,.meter,.buttons,footer a{display:flex;align-items:center}
+header{justify-content:space-between;margin-bottom:16px}
+.label,.meter,.stamp{font:700 12px Consolas,"Courier New",monospace;letter-spacing:.07em;color:var(--mint)}
+h1{margin:7px 0 0;font:1000 clamp(23px,7.25vw,33px)/.99 system-ui,sans-serif;letter-spacing:-.04em;text-shadow:0 3px var(--ink)}
+h1 span{color:var(--gold)}
+img,canvas{image-rendering:pixelated}
+img{width:22%;max-width:84px;border:3px solid #a678aa;border-radius:8px;box-shadow:0 4px var(--ink)}
+.screen{background:#21172e;border:3px solid var(--ink);border-radius:9px;overflow:hidden}
+.meter{padding:7px 12px;gap:10px;color:var(--milk);letter-spacing:0}
+#time{font-size:21px;width:4ch;white-space:pre;text-align:right}
+.track{flex:1;background:#473256;height:11px;position:relative}
+.track:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0,transparent calc(100% / 12 - 2px),#21172e calc(100% / 12 - 2px),#21172e calc(100% / 12))}
+#progress{height:100%;width:0;background:var(--mint)}
+canvas{width:100%;display:block}
+.message{text-align:center;display:flex;flex-direction:column;justify-content:center;min-height:75px;padding:5px 0;font-size:clamp(13px,3.8vw,16px);line-height:1.25}
+.message b{font-weight:850;font-size:1.24em;margin-bottom:4px}
+.message span{color:#e0cee7}
+.buttons{gap:10px}
+button{font:850 clamp(16px,4.6vw,20px) system-ui,sans-serif;color:var(--ink);background:var(--gold);flex:1;min-width:0;min-height:60px;border:2px solid var(--ink);border-radius:9px;box-shadow:inset 0 3px #ffffff65,0 5px var(--ink);cursor:pointer;touch-action:manipulation}
+button.down,button:active{transform:translateY(4px);box-shadow:0 1px var(--ink)}
+button:focus-visible,a:focus-visible{outline:3px solid white;outline-offset:2px}
+#share{background:var(--mint);font-size:clamp(14px,4vw,18px)}
+.steer{font-size:28px;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+footer{margin-top:20px;border-top:2px dashed #714e7a;padding-top:12px;text-align:center}
+footer a{justify-content:center;min-height:38px;color:var(--mint);text-decoration:underline;text-underline-offset:4px;font-size:clamp(14px,4.25vw,18px);font-weight:800}
+footer small{display:block;margin-top:2px;color:#e0cee7;font-size:12px}
+#notice:not(:empty){font-size:14px;margin:12px 0 -8px;text-align:center;overflow-wrap:anywhere}
+@media(max-height:660px){
+ main{width:min(100%,344px);padding:11px}header{margin-bottom:8px}h1{font-size:24px}img{max-width:62px}
+ .meter{padding:4px 10px}.message{min-height:61px;font-size:13px}button{min-height:51px}
+ footer{padding-top:4px;margin-top:13px}footer a{font-size:14px}
+}
+@media (max-height:480px) and (min-width:560px){
+ main{width:min(100%,674px);display:grid;grid-template-columns:1fr 1fr;column-gap:14px;align-items:center}
+ .screen{grid-column:1;grid-row:1/6}header,.message,.buttons,footer,#notice{grid-column:2}
+}
+
+h1{font-size:clamp(18px,5.8vw,27px);letter-spacing:-.05em}
+h1 em{color:var(--mint);font-size:.58em;vertical-align:middle}
+.label{font-size:clamp(10px,3.2vw,12px)}
+.score{display:grid;grid-template-columns:1fr 82px 1fr;align-items:center;background:var(--ink);padding:6px 4px;text-align:center;font-size:clamp(13px,3.4vw,15px);font-weight:800}
+.score>span:first-child{color:var(--mint)}.score>span:last-child{color:var(--gold)}
+#tally{font:900 22px Consolas,monospace;color:white}
+#share{min-width:53%}
+#target:not([hidden]){color:var(--milk);font-size:13px;padding:5px;text-align:center;background:#503360}
+@media(max-height:660px){h1{font-size:21px}.score{padding:2px}.message{min-height:63px}}
+footer nav{margin-top:8px;display:flex;justify-content:space-evenly;align-items:center;gap:4px}footer nav a,footer nav b{font-size:13px;min-height:26px;display:grid;place-items:center}main:has(#start[hidden]) nav{visibility:hidden}</style>
+</head>
+<body>
+<main>
+<header><div><div class="label">KUBORUB　·　ЛЫЖКА 5 PRO</div>
+<h1>ЖОРА <em>СУПРАЦЬ</em><br><span>ЛІНОЛЕУМУ</span></h1></div>
+<img src="../../zhora.png" width="84" style="aspect-ratio:1" alt="Жора чакае вячэры"></header>
+<div class="screen"><div id="target" hidden></div><div class="score" aria-live="polite"><span>Жора</span><strong id="tally">0 : 0</strong><span>Лінолеум</span></div>
+<div class="meter"><div class="track"><div id="progress"></div></div><span id="time">0,0</span> / 12 с</div>
+<canvas id="stage" width="192" height="99" aria-label="Лыжка з чырвонымі краямі, на ёй пельмень"></canvas>
+</div>
+<div class="message" aria-live="polite"><b id="title">Тры пельмені, па 12 секунд</b><span id="hint">Утрымаеш — ачко Жору. Упусціш — падлозе.</span></div>
+<div class="buttons">
+<button id="start">Падаць першы пельмень</button>
+<button id="share" hidden>Даслаць лік</button>
+<button id="left" class="steer" aria-label="Нахіл улева" hidden>◀</button>
+<button id="right" class="steer" aria-label="Нахіл управа" hidden>▶</button>
+</div>
+<div id="notice" role="status"></div>
+<noscript>Для гульні ўключыце JavaScript.</noscript>
+<footer><a target="_blank" rel="noopener" href="https://www.rustore.ru/catalog/app/com.obzhorazhora.game">«Обжора Жора» ў RuStore ↗</a>
+<small>Тамагочы для Android · 12+ · ёсць пакупкі</small><nav><a href="../" lang="ru">Русский</a><b>Беларуская</b><a href="../kk/" lang="kk">Қазақша</a></nav></footer>
+</main>
+<script>
+"use strict";
+const dt = 1/120, goal = 1440;
+function fresh(side){
+  return {tick:0, x:0, v:side*.25, slope:0, side};
+}
+function step(p, dir){
+  const t = ++p.tick * dt;
+  const wobble = p.side * (.24*Math.cos(t*2) + .09*Math.sin(5*t));
+  p.slope += (dir + .56*p.x + wobble - p.slope)*.094;
+  p.v += (3.1*p.slope - 1.25*p.v)*dt;
+  p.x += p.v*dt;
+  if(Math.abs(p.x)>=1) return "lost";
+  return p.tick>=goal ? "won" : "run";
+}
+
+const byId = id => document.getElementById(id);
+const start=byId("start"), share=byId("share"), notice=byId("notice");
+const left=byId("left"), right=byId("right"), ctx=byId("stage").getContext("2d");
+const held=new Map();
+let p=fresh(1), state="ready", dir=0, last=0, rest=0, end=0, tries=0, raf;
+const seconds=()=> (Math.min(state==="lost"?119:120,Math.floor(p.tick/12))/10).toFixed(1).replace(".",",");
+
+function inputs(){
+  const active=new Set(held.values());
+  left.classList.toggle("down",active.has(-1));
+  right.classList.toggle("down",active.has(1));
+  dir=Number(active.has(1))-Number(active.has(-1));
+}
+for(const [btn,side] of [[left,-1],[right,1]]){
+  btn.onpointerdown=e=>{
+    if(state!=="run"||e.button!==0)return;
+    e.preventDefault();
+    btn.setPointerCapture(e.pointerId);
+    held.set(e.pointerId,side);
+    inputs();
+  };
+  btn.onlostpointercapture=e=>{held.delete(e.pointerId);inputs()};
+  btn.oncontextmenu=e=>e.preventDefault();
+}
+const keys={ArrowLeft:-1,KeyA:-1,ArrowRight:1,KeyD:1};
+window.addEventListener("keydown",e=>{
+  if(!keys[e.code]||state!=="run")return;
+  e.preventDefault(); held.set(e.code,keys[e.code]); inputs();
+});
+window.addEventListener("keyup",e=>{held.delete(e.code);inputs()});
+function mode(next,title,hint,label){
+  held.clear(); inputs();
+  state=next;
+  left.hidden=right.hidden=state!=="run";
+  start.hidden=state==="run";
+  share.hidden=!["won","lost"].includes(state);
+  byId("title").textContent=title;
+  byId("hint").textContent=hint;
+  notice.textContent="";
+  start.textContent=label || "Яшчэ раз";
+}
+function pause(){
+  if(state!=="run")return;
+  cancelAnimationFrame(raf);
+  mode("pause","Перапынак на вячэры","Пельмень пачакае.","Працягнуць");
+}
+window.addEventListener("blur",pause);
+document.addEventListener("visibilitychange",()=>{if(document.hidden)pause()});
+let z=0,l=0;
+function invite(){
+  const grade=/^#([0-3])$/.exec(location.hash),tag=byId("target");
+  tag.hidden=!grade;
+  for(const a of document.querySelectorAll("footer nav a"))a.hash=grade?location.hash:"";
+  if(grade)tag.textContent="Выклік · Жора "+grade[1]+", лінолеум "+(3-Number(grade[1]))+". Твая чарга!";
+}
+invite();window.addEventListener('hashchange',invite);
+const verdict=["Падлога просіць смятаны.","Падлога просіць дабаўкі.","Жора выйграў. Падлога падала апеляцыю.","Сухая перамога. Падлогу можна не мыць."];
+function scoreboard(){byId("tally").textContent=z+" : "+l}
+function serve(result){
+  if(result==="won")z++;else l++;
+  scoreboard();
+  if(z+l===3){
+    mode(result,"Матч скончыўся · "+z+" : "+l,verdict[z],"Рэванш");
+  }else{
+    mode(result,result==="won"?"Жора з’еў пельмень.":"Лінолеум прыняў дастаўку.",
+      result==="won"?"Трымай тэмп. Падлога чакае памылкі.":"Адпусці кнопку крыху раней.",
+      z+l===1?"Другі пельмень":"Апошні пельмень");
+    share.hidden=true;
+  }
+}
+start.onclick=()=>{
+  if(state==="run")return;
+  if(z+l===3){ z=l=tries=0;scoreboard() }
+  cancelAnimationFrame(raf);
+  if(state!=="pause")p=fresh(++tries%2?1:-1);
+  mode("run","Пельмень "+(z+l+1)+" з 3","Коціцца ўправа? На імгненне націсні ◀.");
+  last=performance.now(); rest=0;
+  raf=requestAnimationFrame(frame);
+};
+function frame(now){
+  if(state==="run"){
+    rest+=Math.min(.08,Math.max(0,(now-last)/1000));last=now;
+    while(rest>=dt && state==="run"){
+      rest-=dt;
+      const result=step(p,dir);
+      if(result==="run")continue;
+      end=now;
+      serve(result);
+    }
+    byId("time").textContent=seconds();
+    byId("progress").style.width=p.tick/goal*100+"%";
+  }
+  paint(Math.min(1,(now-end)/520));
+  if(state==="run"||now-end<520)raf=requestAnimationFrame(frame);
+}
+share.onclick=async()=>{
+  if(z+l!==3)return;
+  const run=p, url="https://yukurguz.github.io/derzhi-pelmen/pro/be/#"+z;
+  const text="Мая Лыжка 5 Pro. Жора "+z+", лінолеум "+l+". "+verdict[z]+"\n«Обжора Жора» ў RuStore (Android, 12+, ёсць пакупкі)\nhttps://www.rustore.ru/catalog/app/com.obzhorazhora.game\n\nТвая чарга. Згуляй тры раўнды ў браўзеры 👇\n";
+  if(navigator.share){
+    try{await navigator.share({title:"Жора супраць лінолеуму",text,url});return}
+    catch(e){if(e.name==="AbortError")return}
+  }
+  try{
+    await navigator.clipboard.writeText(text+" "+url);
+    if(run===p)notice.textContent="Вынік і спасылка скапіяваныя.";
+  }catch{
+    if(run===p)notice.textContent="Скапіруй для сябра — "+text+" "+url;
+  }
+};
+
+const ink="#24182f", yellow="#ffcf57", ice="#dcfff6";
+function rect(c,x,y,w,h){ctx.fillStyle=c;ctx.fillRect(Math.round(x),Math.round(y),w,h)}
+function sparkle(c,x,y){
+  rect(c,x-2,y,5,1);rect(c,x,y-3,1,7);rect("#fff",x,y,1,1);
+}
+function paint(f){
+  rect("#422956",0,0,192,99);
+  for(let i=0;i<192;i+=16){
+    rect("#49305d",i,0,7,76);
+    for(let j=0;j<4;j++)rect((i/16+j)%2?"#c45f64":"#ffd28d",i,75+j*7,16,7);
+  }
+  rect("#623660",0,70,192,4);rect(ink,0,74,192,2);
+  sparkle(yellow,22,19);sparkle(ice,166,29);sparkle("#d18cc4",145,10);
+  for(let i=0;i<18;i++)rect("#9569ac",i*37%192,i*23%63,2,2);
+  // Ручка и чаша ложки.
+  const k=p.slope*.16, edge=x=>49+Math.round(k*x);
+  for(let y=54;y<99;y++){
+    const x=96-k*(y-49);
+    rect(ink,x-8,y,17,1);rect("#7688ac",x-6,y,13,1);rect(ice,x-4,y,3,1);
+  }
+  for(let x=-72;x<=72;x++){
+    const a=Math.abs(x), y=edge(x), h=4+Math.round(16*(1-(a/72)**2));
+    const i=96+x;
+    rect(ink,i,y,1,h+3);
+    if(a>70)continue;
+    rect("#576890",i,y+2,1,h-1);
+    rect("#97bace",i,y+2,1,Math.max(2,h-6));
+    rect(a>=60?"#ff686a":ice,i,y+2,1,3);
+    if(x>-38&&x<9)rect("#c1e1ed",i,y+h-7,1,2);
+  }
+  if(state==="won"){
+    for(let i=0;i<52;i++)rect([yellow,ice,"#ff7890"][i%3],i*73%191,(i*29+f*59)%99,2,3);
+    if(f>.55){heart(96,24);return}
+  }
+  const fly=state==="lost"?f:0, leap=state==="won"?f:0;
+  const x=Math.round(96+60*p.x+Math.sign(p.x)*19*fly);
+  const y=Math.round(edge(60*p.x)+fly*fly*(91-edge(60*p.x))-120*leap);
+  // Пельмень с ушками и защипами.
+  const r=(c,u,v,w,h)=>rect(c,x+u,y+v,w,h);
+  const bands=[5,9,12,13,15,16,16,15,13,10];
+  bands.forEach((b,j)=>r(ink,-b-2,2*j-24,b*2+4,6));
+  bands.forEach((b,j)=>r(j>7?"#eda763":j?"#ffe3a1":"#fff6dc",-b,2*j-22,b*2,2));
+  for(const s of [-1,1]){
+    r("#fff6dc",s*9-2,-18,4,3);r("#dc935e",s*5-1,-19,2,4);
+    r("#ff9589",s*10-2,-9,4,2);
+    r(ink,s*6-1,-13,3,5);r("#fff",s*6,-13,1,2);
+  }
+  r("#fff6dc",-2,-20,4,5);
+  if(Math.abs(p.x)>.65)r(ink,-2,-9,4,4);
+  else{r(ink,-3,-9,6,1);r(ink,-1,-8,2,1)}
+}
+function heart(x,y){
+  rect("#ff7590",x-12,y-9,9,4);rect("#ff7590",x+3,y-9,9,4);
+  rect("#ff7590",x-15,y-6,30,8);
+  for(let i=0;i<5;i++)rect("#ff7590",x-15+i*3,y+2+i*2,30-i*6,2);
+  rect("#fff",x-10,y-6,5,3);
+}
+paint(0);
+
+</script>
+</body>
+</html>

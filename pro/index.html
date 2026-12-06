@@ -66,7 +66,7 @@ h1 em{color:var(--mint);font-size:.58em;vertical-align:middle}
 #share{min-width:53%}
 #target:not([hidden]){color:var(--milk);font-size:13px;padding:5px;text-align:center;background:#503360}
 @media(max-height:660px){h1{font-size:21px}.score{padding:2px}.message{min-height:63px}}
-</style>
+footer nav{margin-top:8px;display:flex;justify-content:space-evenly;align-items:center;gap:4px}footer nav a,footer nav b{font-size:13px;min-height:26px;display:grid;place-items:center}main:has(#start[hidden]) nav{visibility:hidden}</style>
 </head>
 <body>
 <main>
@@ -87,7 +87,7 @@ h1 em{color:var(--mint);font-size:.58em;vertical-align:middle}
 <div id="notice" role="status"></div>
 <noscript>Для мини-игры включите JavaScript.</noscript>
 <footer><a target="_blank" rel="noopener" href="https://www.rustore.ru/catalog/app/com.obzhorazhora.game">Обжора Жора в RuStore ↗</a>
-<small>Полный тамагочи на Android · 12+ · есть покупки</small></footer>
+<small>Полный тамагочи на Android · 12+ · есть покупки</small><nav><b>Русский</b><a href="./be/" lang="be">Беларуская</a><a href="./kk/" lang="kk">Қазақша</a></nav></footer>
 </main>
 <script>
 "use strict";
@@ -157,6 +157,7 @@ let z=0,l=0;
 function invite(){
   const grade=/^#([0-3])$/.exec(location.hash),tag=byId("target");
   tag.hidden=!grade;
+  for(const a of document.querySelectorAll("footer nav a"))a.hash=grade?location.hash:"";
   if(grade)tag.textContent="Вызов · Жора "+grade[1]+", линолеум "+(3-Number(grade[1]))+". Твой ход!";
 }
 invite();window.addEventListener('hashchange',invite);
