@@ -164,7 +164,7 @@ function pause(){
 window.addEventListener("blur",pause);
 document.addEventListener("visibilitychange",()=>{if(document.hidden)pause()});
 let z=0,l=0;
-const sources=new Set(["stream", "vazachka", "wylsacom", "alexgyver", "slash", "fladar", "alik", "nonikz", "deylin", "kursiv", "bluescreen", "steppe", "zakon", "prosports", "newgrodno", "virtualbrest", "blizkoby", "minsk", "youtube", "telegram", "tiktok", "yarik", "mastika", "tenkedzu", "rytni", "shudeyko", "egorik", "basset"]);
+const sources=new Set(["stream", "vazachka", "wylsacom", "alexgyver", "slash", "fladar", "alik", "nonikz", "deylin", "kursiv", "bluescreen", "steppe", "zakon", "prosports", "newgrodno", "virtualbrest", "blizkoby", "minsk", "youtube", "telegram", "tiktok", "yarik", "mastika", "tenkedzu", "rytni", "shudeyko", "egorik", "basset", "technolavka", "mediyca", "domer", "gradus", "aibeliv", "quantum", "kraster", "shimoro", "mamix", "nostya", "pazl", "proverialka", "badabum", "kagiris", "raides", "homa", "lolotrack", "sanishow", "godunova"]);
 
 const label=new URLSearchParams(location.search).get("s");
 const ref=sources.has(label)?label:"";
@@ -173,7 +173,7 @@ if(typeof matchMedia==="function"){
   function activate(){
     if(!wide.matches)return;
     wide.removeEventListener("change",activate);
-    const url=(document.documentElement.lang==="ru"?"./":"../")+"QR.json?v=172c11861c72";
+    const url=(document.documentElement.lang==="ru"?"./":"../")+"QR.json?v=4b684aeeba85";
     fetch(url,{credentials:"omit"}).then(r=>r.json()).then(images=>{
       const qr=byId("qr");qr.onload=()=>{byId("stream").hidden=false};
       qr.src=images[ref]||images.stream;
