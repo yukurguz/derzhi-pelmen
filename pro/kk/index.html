@@ -173,7 +173,7 @@ if(typeof matchMedia==="function"){
   function activate(){
     if(!wide.matches)return;
     wide.removeEventListener("change",activate);
-    const url=(document.documentElement.lang==="ru"?"./":"../")+"QR.json";
+    const url=(document.documentElement.lang==="ru"?"./":"../")+"QR.json?v=172c11861c72";
     fetch(url,{credentials:"omit"}).then(r=>r.json()).then(images=>{
       const qr=byId("qr");qr.onload=()=>{byId("stream").hidden=false};
       qr.src=images[ref]||images.stream;
