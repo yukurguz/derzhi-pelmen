@@ -11,8 +11,8 @@
 <meta property="og:title" content="Ложка 5 Pro · Жора против линолеума">
 <meta property="og:description" content="Матч на три пельменя. Удержи каждый на ложке 12 секунд и поделись счётом.">
 <meta property="og:url" content="https://yukurguz.github.io/derzhi-pelmen/pro/">
-<meta property="og:image" content="https://yukurguz.github.io/derzhi-pelmen/cover.png">
-<meta property="og:image:alt" content="Жора смотрит на пельмень на наклонённой ложке. Удержи его 12 секунд.">
+<meta property="og:image" content="https://yukurguz.github.io/derzhi-pelmen/pro/share.jpg">
+<meta property="og:image:alt" content="Жора в наушниках против линолеума в короне. Ложка 5 Pro.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../zhora.png">
 <style>
@@ -64,6 +64,7 @@ h1 em{color:var(--mint);font-size:.58em;vertical-align:middle}
 .score>span:first-child{color:var(--mint)}.score>span:last-child{color:var(--gold)}
 #tally{font:900 22px Consolas,monospace;color:white}
 #share{min-width:53%}
+#target:not([hidden]){color:var(--milk);font-size:13px;padding:5px;text-align:center;background:#503360}
 @media(max-height:660px){h1{font-size:21px}.score{padding:2px}.message{min-height:63px}}
 </style>
 </head>
@@ -72,7 +73,7 @@ h1 em{color:var(--mint);font-size:.58em;vertical-align:middle}
 <header><div><div class="label">KUBORUB　·　ЛОЖКА 5 PRO</div>
 <h1>ЖОРА <em>ПРОТИВ</em><br><span>ЛИНОЛЕУМА</span></h1></div>
 <img src="../zhora.png" width="84" style="aspect-ratio:1" alt="Жора ждёт ужина"></header>
-<div class="screen"><div class="score" aria-live="polite"><span>Жора</span><strong id="tally">0 : 0</strong><span>Линолеум</span></div>
+<div class="screen"><div id="target" hidden></div><div class="score" aria-live="polite"><span>Жора</span><strong id="tally">0 : 0</strong><span>Линолеум</span></div>
 <div class="meter"><div class="track"><div id="progress"></div></div><span id="time">0,0</span> / 12 с</div>
 <canvas id="stage" width="192" height="99" aria-label="Ложка с пельменем и красными краями"></canvas>
 </div>
@@ -153,6 +154,12 @@ function pause(){
 window.addEventListener("blur",pause);
 document.addEventListener("visibilitychange",()=>{if(document.hidden)pause()});
 let z=0,l=0;
+function invite(){
+  const grade=/^#([0-3])$/.exec(location.hash),tag=byId("target");
+  tag.hidden=!grade;
+  if(grade)tag.textContent="Вызов · Жора "+grade[1]+", линолеум "+(3-Number(grade[1]))+". Твой ход!";
+}
+invite();window.addEventListener('hashchange',invite);
 const verdict=["Пол просит сметану.","Пол заказывает добавку.","Жора выиграл. Пол подал апелляцию.","Сухая победа. Пол можно не мыть."];
 function scoreboard(){byId("tally").textContent=z+" : "+l}
 function serve(result){
@@ -194,7 +201,7 @@ function frame(now){
 }
 share.onclick=async()=>{
   if(z+l!==3)return;
-  const run=p, url="https://yukurguz.github.io/derzhi-pelmen/pro/";
+  const run=p, url="https://yukurguz.github.io/derzhi-pelmen/pro/#"+z;
   const text="Моя Ложка 5 Pro. Жора "+z+", линолеум "+l+". "+verdict[z]+"\nОбжора Жора в RuStore (Android, 12+, есть покупки)\nhttps://www.rustore.ru/catalog/app/com.obzhorazhora.game\n\nТвой ход. Сыграй три раунда в браузере 👇\n";
   if(navigator.share){
     try{await navigator.share({title:"Жора против линолеума",text,url});return}
