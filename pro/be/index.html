@@ -66,7 +66,13 @@ h1 em{color:var(--mint);font-size:.58em;vertical-align:middle}
 #share{min-width:53%}
 #target:not([hidden]){color:var(--milk);font-size:13px;padding:5px;text-align:center;background:#503360}
 @media(max-height:660px){h1{font-size:21px}.score{padding:2px}.message{min-height:63px}}
-#pitch:not([hidden]){display:block;font-size:15px;margin-bottom:6px}#pitch:not([hidden]) + a{color:#191328;background:#81efce;border-radius:9px;padding:4px;min-height:44px;text-decoration:none}footer nav{margin-top:8px;display:flex;justify-content:space-evenly;align-items:center;gap:4px}footer nav a,footer nav b{font-size:13px;min-height:26px;display:grid;place-items:center}main:has(#start[hidden]) nav{visibility:hidden}</style>
+#pitch:not([hidden]){display:block;font-size:15px;margin-bottom:6px}#pitch:not([hidden]) + a{color:#191328;background:#81efce;border-radius:9px;padding:4px;min-height:44px;text-decoration:none}#stream{display:none}
+@media(min-width:840px) and (min-height:520px){
+  main:has(#stream:not([hidden])){position:relative;left:-142px}
+  #stream:not([hidden]){display:block;position:absolute;width:258px;left:calc(100% + 26px);top:50%;transform:translateY(-50%);text-align:center;padding:20px 8px;border:3px solid #755588;border-radius:16px;background:#322142;box-shadow:0 6px #171022;font-size:14px}
+  #qr{display:block;width:212px;height:212px;max-width:none;image-rendering:pixelated;border:0;border-radius:6px;margin:14px auto}
+  #stream b,#stream small{display:block}#stream b{font-size:22px;margin:4px;color:#81efce}#stream small{color:#ffd677}
+}footer nav{margin-top:8px;display:flex;justify-content:space-evenly;align-items:center;gap:4px}footer nav a,footer nav b{font-size:13px;min-height:26px;display:grid;place-items:center}main:has(#start[hidden]) nav{visibility:hidden}</style>
 </head>
 <body>
 <main>
@@ -88,7 +94,11 @@ h1 em{color:var(--mint);font-size:.58em;vertical-align:middle}
 <noscript>Для гульні ўключыце JavaScript.</noscript>
 <footer><strong id="pitch" hidden>А цяпер нахіляй сам тэлефон 🥄</strong><a id="android" target="_blank" rel="noopener" href="https://www.rustore.ru/catalog/app/com.obzhorazhora.game?utm_source=pro_be&amp;utm_campaign=spoon5&amp;utm_medium=match">«Обжора Жора» ў RuStore ↗</a>
 <small>Тамагочы для Android · 12+ · ёсць пакупкі</small><nav><a href="../" lang="ru">Русский</a><b>Беларуская</b><a href="../kk/" lang="kk">Қазақша</a></nav></footer>
-</main>
+<aside id="stream" hidden>
+<small>KUBORUB · ANDROID · 12+</small><b>Обжора Жора</b><div>Нахіляй тэлефон, як лыжку</div>
+<img id="qr" width="212" height="212" alt="RuStore QR">
+<div>Навядзі камеру тэлефона</div><b>RuStore</b><small>ёсць пакупкі</small>
+</aside></main>
 <script>
 "use strict";
 const dt = 1/120, goal = 1440;
@@ -154,9 +164,24 @@ function pause(){
 window.addEventListener("blur",pause);
 document.addEventListener("visibilitychange",()=>{if(document.hidden)pause()});
 let z=0,l=0;
-const sources=new Set("vazachka wylsacom alexgyver slash fladar alik nonikz deylin segakz kursiv bluescreen steppe zakon prosports newgrodno virtualbrest blizkoby minsk youtube telegram tiktok".split(" "));
+const sources=new Set(["stream", "vazachka", "wylsacom", "alexgyver", "slash", "fladar", "alik", "nonikz", "deylin", "kursiv", "bluescreen", "steppe", "zakon", "prosports", "newgrodno", "virtualbrest", "blizkoby", "minsk", "youtube", "telegram", "tiktok", "yarik", "mastika", "tenkedzu"]);
+
 const label=new URLSearchParams(location.search).get("s");
 const ref=sources.has(label)?label:"";
+if(typeof matchMedia==="function"){
+  const wide=matchMedia("(min-width:840px) and (min-height:520px)");
+  function activate(){
+    if(!wide.matches)return;
+    wide.removeEventListener("change",activate);
+    const url=(document.documentElement.lang==="ru"?"./":"../")+"QR.json";
+    fetch(url,{credentials:"omit"}).then(r=>r.json()).then(images=>{
+      const qr=byId("qr");qr.onload=()=>{byId("stream").hidden=false};
+      qr.src=images[ref]||images.stream;
+    }).catch(()=>{});
+  }
+  wide.addEventListener("change",activate);
+  activate();
+}
 function storeTarget(){
   const lang=document.documentElement.lang, fromInvite=/^#[0-3]$/.test(location.hash);
   const tag=ref || (fromInvite?"friend_":"pro_")+lang;
