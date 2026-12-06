@@ -93,7 +93,7 @@ h1 em{color:var(--mint);font-size:.58em;vertical-align:middle}
 <div id="notice" role="status"></div>
 <noscript>Для мини-игры включите JavaScript.</noscript>
 <footer><strong id="pitch" hidden>А теперь наклоняй сам телефон 🥄</strong><a id="android" target="_blank" rel="noopener" href="https://www.rustore.ru/catalog/app/com.obzhorazhora.game?utm_source=pro_ru&amp;utm_campaign=spoon5&amp;utm_medium=match">Обжора Жора в RuStore ↗</a>
-<small>Полный тамагочи на Android · 12+ · есть покупки</small><nav><b>Русский</b><a href="./be/" lang="be">Беларуская</a><a href="./kk/" lang="kk">Қазақша</a></nav></footer>
+<small>Полный тамагочи на Android · 12+ · есть покупки</small><nav><b>Русский</b><a href="./be/" lang="be">Беларуская</a><a href="./kk/" lang="kk">Қазақша</a></nav><button type="button" id="ruling" hidden style="width:100%;margin-top:8px;min-height:44px;font-size:15px">Скачать приговор · PNG</button></footer>
 <aside id="stream" hidden>
 <small>KUBORUB · ANDROID · 12+</small><b>Обжора Жора</b><div>Наклоняй телефон, как ложку</div>
 <img id="qr" width="212" height="212" alt="RuStore QR">
@@ -164,19 +164,82 @@ function pause(){
 window.addEventListener("blur",pause);
 document.addEventListener("visibilitychange",()=>{if(document.hidden)pause()});
 let z=0,l=0;
-const sources=new Set(["stream", "vazachka", "wylsacom", "alexgyver", "slash", "fladar", "alik", "nonikz", "deylin", "kursiv", "bluescreen", "steppe", "zakon", "prosports", "newgrodno", "virtualbrest", "blizkoby", "minsk", "youtube", "telegram", "tiktok", "yarik", "mastika", "tenkedzu", "rytni", "shudeyko", "egorik", "basset", "technolavka", "mediyca", "domer", "gradus", "aibeliv", "quantum", "kraster", "shimoro", "mamix", "nostya", "pazl", "proverialka", "badabum", "kagiris", "raides", "homa", "lolotrack", "sanishow", "godunova", "hahaby", "tminsk", "tkm", "grillkov", "eugenesagaz", "maslennikov", "windy31", "brandt", "shukasha", "toponimy", "memmums", "androidrobot", "catpusic", "stint", "satyr", "gulzhannat", "laiki", "nastyafood", "cashzlo", "nowkie", "qumash", "toples", "kashin", "kopzhasar", "biphouse", "rendi", "superstas", "hedi", "yayana", "lihojtopor", "memison", "dzhi", "edison", "derzko", "gorilla", "bubenitta", "snailkick", "andji", "msx", "poxek"]);
+const sources=new Set(["stream", "vazachka", "wylsacom", "alexgyver", "slash", "fladar", "alik", "nonikz", "deylin", "kursiv", "bluescreen", "steppe", "zakon", "prosports", "newgrodno", "virtualbrest", "blizkoby", "minsk", "youtube", "telegram", "tiktok", "yarik", "mastika", "tenkedzu", "rytni", "shudeyko", "egorik", "basset", "technolavka", "mediyca", "domer", "gradus", "aibeliv", "quantum", "kraster", "shimoro", "mamix", "nostya", "pazl", "proverialka", "badabum", "kagiris", "raides", "homa", "lolotrack", "sanishow", "godunova", "hahaby", "tminsk", "tkm", "grillkov", "eugenesagaz", "maslennikov", "windy31", "brandt", "shukasha", "toponimy", "memmums", "androidrobot", "catpusic", "stint", "satyr", "gulzhannat", "laiki", "nastyafood", "cashzlo", "nowkie", "qumash", "toples", "kashin", "kopzhasar", "biphouse", "rendi", "superstas", "hedi", "yayana", "lihojtopor", "memison", "dzhi", "edison", "derzko", "gorilla", "bubenitta", "snailkick", "andji", "msx", "poxek", "dtf", "igd", "indie", "checkpoint", "myindie", "shastoon", "cherevatenko", "orekhov", "goroh", "bulbanews", "mandgp", "tengri"]);
 
 const label=new URLSearchParams(location.search).get("s");
 const ref=sources.has(label)?label:"";
+
+const card=byId("ruling"),words=["Скачать приговор · PNG", "Печатаем приговор…", "Не вышло. Повторить", "СУД НАД", "ЛИНОЛЕУМОМ", "ЛИНОЛЕУМ", "ПРИГОВОР", "Есть покупки", "Назначить пол|главной тарелкой.", "Жоре выдать|запасной рот.", "Взыскать с пола|один пельмень.", "Оставить пол|без ужина."];
+let cardSerial=0,cardQR;
+function qrData(){
+  return cardQR ||= fetch((document.documentElement.lang==="ru"?"./":"../")+"QR.json?v=5cddf187834c",{credentials:"omit"}).then(r=>r.json()).then(all=>{
+    const src=all[ref||"stream"];
+    if(!src || !src.startsWith("data:image/"))throw Error();
+    return src;
+  }).catch(error=>{cardQR=null;throw error});
+}
+function printCard(wins,portrait,qr){
+  const page=document.createElement("canvas");page.width=1080;page.height=1350;
+  const c=page.getContext("2d"),dark="#22142E",paper="#FFF2D4",gold="#FFCB55",mint="#8BFBD2",red="#AF2843";
+  c.imageSmoothingEnabled=false;
+  const r=(x,y,w,h,color)=>{c.fillStyle=color;c.fillRect(x,y,w,h)};
+  const t=(value,x,y,w,h,color,align="left")=>{
+    c.fillStyle=color;c.textAlign=align;c.font="900 "+h+'px "Segoe UI", Roboto, Arial, sans-serif';
+    c.fillText(value,x,y,w);
+  };
+  r(0,0,1080,1350,dark);r(0,0,1080,288,gold);
+  t(words[3],51,124,725,112,dark);t(words[4],49,245,978,129,dark);
+  c.save();c.translate(937,75);c.rotate(-.5);
+  r(-90,-9,101,23,dark);r(-27,-41,58,87,dark);
+  for(const y of [-50,42])r(-35,y,74,12,dark);
+  r(-22,-25,8,50,paper);c.restore();
+  for(let x=0;x<1080;x+=36){r(x,288,18,18,gold);r(x+18,306,18,18,gold);}
+  if(portrait && portrait.naturalWidth)c.drawImage(portrait,54,345,300,300);
+  else c.drawImage(byId("stage"),54,416,300,155);
+  t(wins,528,542,198,236,mint,"center");t(3-wins,872,542,198,236,gold,"center");
+  r(685,406,26,26,paper);r(685,472,26,26,paper);
+  t("ЖОРА",528,608,260,44,mint,"center");t(words[5],872,608,298,44,gold,"center");
+  r(0,667,1080,683,paper);
+  r(54,712,168,5,red);r(858,712,168,5,red);
+  t(words[6],540,733,575,46,red,"center");
+  words[8+wins].split("|").forEach((row,i)=>t(row,540,832+90*i,972,80,dark,"center"));
+  for(let x=54;x<1020;x+=28)r(x,967,16,4,dark);
+  t("KUBORUB",54,1057,526,38,red);
+  t("Обжора Жора",51,1141,616,78,dark);
+  t("RuStore  ·  Android  ·  12+",54,1216,611,43,dark);
+  t(words[7],54,1273,609,36,dark);
+  c.drawImage(qr,712,1000,318,318);
+  return page.toDataURL("image/png");
+}
+async function ruling(){
+  const seq=++cardSerial;
+  card.hidden=z+l!==3;
+  if(!card.hidden && typeof fetch==="function"){
+    card.disabled=true;card.textContent=words[1];
+    try{
+      const qr=new Image();qr.src=await qrData();await qr.decode();
+      if(seq!==cardSerial)return;
+      const link=document.createElement("a");
+      link.href=printCard(z,document.querySelector("header img"),qr);
+      link.download="Kuborub-"+z+"-"+l+".png";
+      card.onclick=()=>{document.body.append(link);link.click();link.remove()};
+      card.textContent=words[0];
+    }catch{
+      if(seq!==cardSerial)return;
+      cardQR=null;card.textContent=words[2];card.onclick=ruling;
+    }
+    card.disabled=false;
+  }else card.onclick=null;
+}
 if(typeof matchMedia==="function"){
   const wide=matchMedia("(min-width:840px) and (min-height:520px)");
   function activate(){
     if(!wide.matches)return;
     wide.removeEventListener("change",activate);
-    const url=(document.documentElement.lang==="ru"?"./":"../")+"QR.json?v=b804fc5fc3c9";
-    fetch(url,{credentials:"omit"}).then(r=>r.json()).then(images=>{
+    
+    qrData().then(src=>{
       const qr=byId("qr");qr.onload=()=>{byId("stream").hidden=false};
-      qr.src=images[ref]||images.stream;
+      qr.src=src;
     }).catch(()=>{});
   }
   wide.addEventListener("change",activate);
@@ -199,7 +262,7 @@ function invite(){
 }
 invite();window.addEventListener('hashchange',invite);
 const verdict=["Пол просит сметану.","Пол заказывает добавку.","Жора выиграл. Пол подал апелляцию.","Сухая победа. Пол можно не мыть."];
-function scoreboard(){storeTarget();byId("tally").textContent=z+" : "+l}
+function scoreboard(){ruling();storeTarget();byId("tally").textContent=z+" : "+l}
 function serve(result){
   if(result==="won")z++;else l++;
   scoreboard();
